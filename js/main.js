@@ -390,46 +390,40 @@
   /* ================= 11. Terminal typewriter ================= */
   var SCRIPTS = {
     home: [
-      { c: "contextcraft stats ." },
-      { o: [{ t: "scanning 214 files ... done", cls: "dim" }] },
-      { o: [{ t: "214 files  |  182,430 tokens  |  budget 100,000", cls: "hl" }] },
-      { o: [{ t: "signatures-only mode: 24,180 tokens  (87% saved)", cls: "ok" }] },
-      { c: "contextcraft pack . -s --copy" },
-      { o: [{ t: "packed -> clipboard  [markdown]  24,180 tokens", cls: "ok" }] },
-      { c: "termiagent" },
-      { o: [{ t: "connected: ollama/qwen2.5-coder  (100% local)", cls: "dim" }] },
-      { c: "> why do the tests in tests/ fail?", p: "" },
+      { c: "gh repo list badoderso --visibility public" },
       { o: [
-        { t: "view_file tests/test_engine.py", cls: "warn" },
-        { t: "run_shell_command pytest -q", cls: "warn" },
-        { t: "2 failures found - applying fix ...", cls: "dim" },
-        { t: "tests/test_engine.py edited - 14 passed", cls: "ok" }
+        { t: "badoderso/NppLX                C++     public", cls: "ok" },
+        { t: "badoderso/Passwortcheck        Python  public", cls: "ok" },
+        { t: "badoderso/badoderso.github.io  HTML    public", cls: "hl" }
+      ] },
+      { c: "npplx --to-pdf notes.md notes.pdf" },
+      { o: [{ t: "exported notes.md -> notes.pdf  (headless Qt6)", cls: "ok" }] },
+      { c: "uv run main.py  # Passwortcheck" },
+      { o: [
+        { t: "generated 20-char password via secrets", cls: "dim" },
+        { t: "all regex security rules passed", cls: "ok" }
       ] }
     ],
-    cc: [
-      { c: "contextcraft stats ." },
+    npplx: [
+      { c: "npplx --version" },
+      { o: [{ t: "NppLX 1.2.1 (Qt6 + QScintilla, 129 languages)", cls: "hl" }] },
+      { c: "npplx --to-pdf README.md README.pdf" },
       { o: [
-        { t: "scanning 214 files ... done", cls: "dim" },
-        { t: "214 files  |  182,430 tokens", cls: "hl" },
-        { t: "top: engine.py 31,204 | cli.py 18,882 | ui.py 12,406", cls: "dim" }
+        { t: "rendering Markdown headings, tables & code ...", cls: "dim" },
+        { t: "wrote README.pdf successfully", cls: "ok" }
       ] },
-      { c: "contextcraft pack . --git-diff -o changes.md" },
-      { o: [{ t: "packed 7 changed files -> changes.md", cls: "ok" }] },
-      { c: "contextcraft ui ." },
-      { o: [{ t: "dashboard -> http://localhost:8000", cls: "ok" }] }
+      { c: "npplx --to-pdf notes.txt letter.pdf --plain" },
+      { o: [{ t: "wrote letter.pdf (plain text mode)", cls: "ok" }] }
     ],
-    ta: [
-      { c: "termiagent" },
-      { o: [{ t: "connected: gemini/gemini-2.0-flash", cls: "dim" }] },
-      { c: "> find the bug in parser.py and fix it", p: "" },
+    pw: [
+      { c: "uv run main.py" },
+      { o: [{ t: "Passwortcheck GUI started (Tkinter)", cls: "hl" }] },
       { o: [
-        { t: "view_file src/parser.py", cls: "warn" },
-        { t: "search_codebase 'def parse('", cls: "warn" },
-        { t: "edit_file src/parser.py  (lines 42-48)", cls: "warn" },
-        { t: "run_shell_command pytest -q ... 12 passed", cls: "ok" }
-      ] },
-      { c: "/model ollama/llama3.3", p: "" },
-      { o: [{ t: "model switched: ollama/llama3.3  (offline)", cls: "ok" }] }
+        { t: "generator: length = max(len, min_len, 16)", cls: "dim" },
+        { t: "source: python secrets (CSPRNG)", cls: "dim" },
+        { t: "classes: [a-z] [A-Z] [0-9] [symbols]", cls: "ok" },
+        { t: "copied secure password to clipboard", cls: "ok" }
+      ] }
     ]
   };
 
@@ -454,10 +448,10 @@
   }
 
   var BOOT = [
-    "[    0.000000] terminal-toolkit v2.6: booting ...",
+    "[    0.000000] badoderso.github.io: booting ...",
     "[    0.084231] gruvbox: color profile loaded (dark, hard)",
     "[    0.152407] i3: workspaces mounted [1] [2] [3]",
-    "[    0.221866] tmux: session 'main' attached",
+    "[    0.221866] github: public repositories synced",
     "[    0.310502] ready."
   ];
 
@@ -562,4 +556,61 @@
       });
     }
   }
+
+  /* ================= 13. Live GitHub public repositories sync ================= */
+  (function syncPublicRepos() {
+    var grid = $("#repo-grid");
+    if (!grid || !window.fetch) return;
+    var EXCLUDE = { contextcraft: true, termiagent: true };
+    var GH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.38 2.88-.39.98.01 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>';
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    fetch("https://api.github.com/users/badoderso/repos?type=public&sort=pushed&per_page=100")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (repos) {
+        if (!Array.isArray(repos)) return;
+        var filtered = repos.filter(function (repo) {
+          return repo && !repo.private && !EXCLUDE[String(repo.name || "").toLowerCase()];
+        });
+        var statEl = $("#stat-repo-count");
+        if (statEl) {
+          statEl.setAttribute("data-counter", String(filtered.length));
+          statEl.textContent = String(filtered.length);
+        }
+        var existing = {};
+        $$("[data-repo]", grid).forEach(function (el) {
+          existing[el.getAttribute("data-repo").toLowerCase()] = true;
+        });
+        filtered.forEach(function (repo) {
+          var key = String(repo.name || "").toLowerCase();
+          if (existing[key]) return;
+          var card = document.createElement("article");
+          card.className = "proj-card glass reveal in";
+          card.setAttribute("data-tilt", "");
+          card.setAttribute("data-repo", repo.name);
+          var lang = repo.language ? '<span class="chip c2">' + esc(repo.language) + "</span>" : "";
+          var stars = repo.stargazers_count > 0 ? '<span class="chip c4">&#9733; ' + esc(repo.stargazers_count) + "</span>" : "";
+          card.innerHTML =
+            '<div class="icon-big">' +
+              '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/></svg>' +
+            "</div>" +
+            "<h3>" + esc(repo.name) + "</h3>" +
+            '<p class="tagline">' + esc(repo.description || "Public open-source repository on GitHub.") + "</p>" +
+            '<div class="chips">' + lang + stars + '<span class="chip c1">public</span></div>' +
+            '<div class="proj-actions">' +
+              '<a class="proj-link" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener">Open repository' +
+                '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+              "</a>" +
+              '<a class="gh-btn" href="' + esc(repo.html_url) + '" target="_blank" rel="noopener" aria-label="' + esc(repo.name) + ' on GitHub">' + GH_ICON + "</a>" +
+            "</div>";
+          grid.appendChild(card);
+        });
+      })
+      .catch(function () { /* keep static fallback cards */ });
+  })();
 })();

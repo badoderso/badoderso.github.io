@@ -1,2 +1,3 @@
-# jonny-it1.github.io
-GitHub Pages site
+# badoderso.github.io
+
+Public open-source repositories by **badoderso** (Jonas-IT): <https://badoderso.github.io/>
