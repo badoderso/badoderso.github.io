@@ -394,8 +394,6 @@
       { o: [
         { t: "badoderso/NppLX                C++     public", cls: "ok" },
         { t: "badoderso/Passwortcheck        Python  public", cls: "ok" },
-        { t: "badoderso/termiagent           Python  public", cls: "ok" },
-        { t: "badoderso/contextcraft         Python  public", cls: "ok" },
         { t: "badoderso/badoderso.github.io  HTML    public", cls: "hl" }
       ] },
       { c: "npplx --to-pdf notes.md notes.pdf" },
