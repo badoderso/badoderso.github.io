@@ -49,6 +49,7 @@
   </header>
 
   <main>
+    <!-- ============ HERO ============ -->
     <section class="hero">
       <canvas class="net" aria-hidden="true"></canvas>
       <div class="wrap hero-grid">
@@ -62,12 +63,12 @@
             and generate strong, cryptographically secure passwords locally.
           </p>
           <div class="hero-cta fade" style="--d:.5s">
+            <button class="cmd-pill" type="button" data-copy="git clone https://github.com/badoderso/Passwortcheck.git">
+              <span class="dollar">$</span> git clone .../Passwortcheck.git
+              <svg class="copy-mini" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
             <a class="btn btn-primary" href="https://github.com/badoderso/Passwortcheck" target="_blank" rel="noopener">
               View source
-              <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="index.html">
-              All repositories
               <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </div>
@@ -92,26 +93,171 @@
       </div>
     </section>
 
+    <!-- ============ RULES MARQUEE ============ -->
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+          <span class="eyebrow">Security checks</span>
+          <h2 class="section-title">Every rule, <span class="grad-text">verified locally</span></h2>
+        </div>
+      </div>
+      <div class="marquee reveal" aria-label="Password security rules and features">
+        <div class="marquee-track">
+          <span class="chip c3">Lowercase a–z</span>
+          <span class="chip c3">Uppercase A–Z</span>
+          <span class="chip c3">Digits 0–9</span>
+          <span class="chip c3">Symbols !@#$%</span>
+          <span class="chip c4">min 16 characters</span>
+          <span class="chip c4">secrets CSPRNG</span>
+          <span class="chip c3">Regex rules</span>
+          <span class="chip c3">Per-rule feedback</span>
+          <span class="chip c4">Clipboard copy</span>
+          <span class="chip c4">100% offline</span>
+          <span class="chip c3">uv ready</span>
+          <span class="chip c3">Tkinter GUI</span>
+          <span class="chip c3">Lowercase a–z</span>
+          <span class="chip c3">Uppercase A–Z</span>
+          <span class="chip c3">Digits 0–9</span>
+          <span class="chip c3">Symbols !@#$%</span>
+          <span class="chip c4">min 16 characters</span>
+          <span class="chip c4">secrets CSPRNG</span>
+          <span class="chip c3">Regex rules</span>
+          <span class="chip c3">Per-rule feedback</span>
+          <span class="chip c4">Clipboard copy</span>
+          <span class="chip c4">100% offline</span>
+          <span class="chip c3">uv ready</span>
+          <span class="chip c3">Tkinter GUI</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
     <section>
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="eyebrow">Features</span>
+          <span class="eyebrow">Key features</span>
           <h2 class="section-title">Simple checks, <span class="grad-text">strong generation</span></h2>
         </div>
         <div class="grid-cards stagger">
           <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
             <h3>Configurable regex checks</h3>
-            <p>Validate any password against lowercase, uppercase, digits, special characters and minimum length rules.</p>
+            <p>Validate any password against lowercase, uppercase, digits, special characters and custom minimum length rules.</p>
           </div>
           <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <h3>Secure generator</h3>
             <p>Uses Python's <code>secrets</code> module with an enforced minimum length of 16 characters and all character classes included.</p>
           </div>
           <div class="card glass">
-            <h3>One-click workflow</h3>
-            <p>Directly apply a generated password to re-verify it, view per-rule results and copy it to the clipboard.</p>
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </div>
+            <h3>One-click copy</h3>
+            <p>Copy generated or tested passwords straight to your clipboard and immediately verify them against your active rules.</p>
+          </div>
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            </div>
+            <h3>Clear per-rule display</h3>
+            <p>See immediately which individual rules passed or failed alongside an overall strength result.</p>
+          </div>
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>100% local &amp; offline</h3>
+            <p>Passwords never leave your machine — no network requests, no external APIs, no cloud storage.</p>
+          </div>
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Run with uv or Python</h3>
+            <p>Clean project structure with <code>pyproject.toml</code>, ready to launch in one command via <code>uv run main.py</code> or standard Python.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ QUICK START ============ -->
+    <section>
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Run locally</span>
+          <h2 class="section-title">One command, <span class="grad-text">zero setup</span></h2>
+          <p class="lead">
+            Clone the repository and start the Tkinter desktop GUI with either <code>uv</code>
+            or your installed Python interpreter.
+          </p>
+          <div class="cmd-list">
+            <div class="cmd-item">
+              <code class="sig">uv run</code>
+              <p>Automatically syncs the environment from <code>pyproject.toml</code> and launches <code>main.py</code>.</p>
+            </div>
+            <div class="cmd-item">
+              <code class="sig">python</code>
+              <p>Direct execution using Python's standard library (<code>tkinter</code>, <code>re</code>, <code>secrets</code>).</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="code">
+            <button class="copy-btn" type="button" data-copy="git clone https://github.com/badoderso/Passwortcheck.git
+cd Passwortcheck
+uv sync && uv run main.py">copy</button>
+<pre><span class="cm"># Clone and run with uv</span>
+<span class="f">git clone</span> <span class="s">https://github.com/badoderso/Passwortcheck.git</span>
+<span class="f">cd</span> Passwortcheck
+<span class="f">uv sync</span> &amp;&amp; <span class="f">uv run</span> main.py
+
+<span class="cm"># Effective generated length rule:</span>
+effective_len = <span class="f">max</span>(gen_len, min_len, <span class="n">16</span>)</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section>
+      <div class="wrap">
+        <div class="stats stagger">
+          <div class="stat glass">
+            <div class="num" data-counter="16" data-prefix="≥">0</div>
+            <div class="lbl">enforced minimum characters for generated passwords</div>
+          </div>
+          <div class="stat glass">
+            <div class="num" data-counter="4">0</div>
+            <div class="lbl">character classes included in every generated password</div>
+          </div>
+          <div class="stat glass">
+            <div class="num" data-counter="100" data-suffix="%">0%</div>
+            <div class="lbl">local execution with zero external API calls</div>
+          </div>
+          <div class="stat glass">
+            <div class="num" data-counter="0">0</div>
+            <div class="lbl">data stored or sent over the network</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE NAV ============ -->
+    <section>
+      <div class="wrap page-nav">
+        <a class="pn glass" href="npplx.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="name">NppLX</span>
+        </a>
+        <a class="pn right glass" href="index.html">
+          <span class="dir">Overview &rarr;</span>
+          <span class="name">All repositories</span>
+        </a>
       </div>
     </section>
   </main>
