@@ -744,6 +744,21 @@ canvas.net {
 }
 .proj-card .tagline { color: var(--muted); line-height: 1.7; font-size: 0.96rem; text-wrap: pretty; }
 
+/* rank marker: best project so far */
+.rank-tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 9px;
+  border: 1px solid var(--yellow);
+  border-radius: var(--radius);
+  color: var(--yellow);
+  background: rgba(250, 189, 47, 0.08);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 /* bracket chips: [ ast pruning ] */
 .chips { display: flex; flex-wrap: wrap; gap: 10px 4px; }
 .chip {
