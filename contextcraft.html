@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ContextCraft — badoderso</title>
+  <meta name="description" content="Codebase context packer for LLMs — AST signature pruning, real-time token budgeting, git-diff mode and a local web dashboard, usable as CLI or Python SDK." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2383a598'/%3E%3Cstop offset='1' stop-color='%238ec07c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='3' fill='url(%23g)'/%3E%3Cpath d='M12 10l-6 6 6 6M20 10l6 6-6 6' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-accent="cx">
+
+  <div class="bg" aria-hidden="true">
+    <div class="orb o1" data-speed="0.06"></div>
+    <div class="orb o2" data-speed="0.10"></div>
+    <div class="orb o3" data-speed="0.04"></div>
+    <div class="grid"></div>
+  </div>
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="wm-left">
+      <a class="brand" href="index.html">
+        <span class="logo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/></svg>
+        </span>
+        badoderso
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html">1 Overview</a>
+        <a href="npplx.html">2 NppLX</a>
+        <a href="passwortcheck.html">3 Passwortcheck</a>
+        <a href="termiagent.html">4 TermiAgent</a>
+        <a href="contextcraft.html">5 ContextCraft</a>
+      </nav>
+    </div>
+    <div class="wm-right">
+      <span class="clock" id="clock" aria-hidden="true">--:--</span>
+      <a class="nav-gh" href="https://github.com/badoderso/contextcraft" target="_blank" rel="noopener" aria-label="ContextCraft on GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.34.95.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.38 2.88-.39.98.01 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.66.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      </a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false" type="button">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <canvas class="net" aria-hidden="true"></canvas>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow fade" style="--d:.05s">Python 3.9+ &middot; CLI &middot; web dashboard &middot; MIT</span>
+          <h1 class="hero-title">
+            <span class="word grad-text" style="animation-delay:.05s">ContextCraft</span>
+          </h1>
+          <p class="hero-sub fade" style="--d:.35s">
+            Pack repositories into clean, token-optimized context prompts for LLMs — via CLI,
+            local web dashboard or as a Python SDK inside your own AI agents.
+          </p>
+          <div class="hero-cta fade" style="--d:.5s">
+            <button class="cmd-pill" type="button" data-copy="git clone https://github.com/badoderso/contextcraft.git">
+              <span class="dollar">$</span> git clone .../contextcraft.git
+              <svg class="copy-mini" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            </button>
+            <a class="btn btn-primary" href="https://github.com/badoderso/contextcraft" target="_blank" rel="noopener">
+              Open repository
+              <svg class="arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip c1">AST pruning</span>
+            <span class="chip c1">token budget</span>
+            <span class="chip c1">git-diff mode</span>
+            <span class="chip c1">web dashboard</span>
+          </div>
+        </div>
+        <div class="hero-visual fade" style="--d:.6s">
+          <div class="glow" aria-hidden="true"></div>
+          <div class="term">
+            <div class="term-head">
+              <span class="term-user">jonas@linux</span><span class="term-path">:~/contextcraft</span>
+              <span class="term-actions" aria-hidden="true"><span class="wa wa-min">&#8211;</span><span class="wa wa-max">&#9633;</span><span class="wa wa-close">&#215;</span></span>
+            </div>
+            <div class="term-scan" aria-hidden="true"></div>
+            <div class="term-body" data-term="ccraft"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PIPELINE ============ -->
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal" style="text-align:center;margin-inline:auto">
+          <span class="eyebrow">How it works</span>
+          <h2 class="section-title">Codebase in, <span class="grad-text">context out</span></h2>
+        </div>
+        <div class="pipeline reveal">
+          <div class="node glass">
+            <div class="ni">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h4>Repository</h4>
+            <p>.py · .ts · .go … (git-aware)</p>
+          </div>
+          <div class="flow" aria-hidden="true"></div>
+          <div class="node glass">
+            <div class="ni">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h4>ContextCraft engine</h4>
+            <p>scanner + AST pruning + tiktoken</p>
+          </div>
+          <div class="flow" aria-hidden="true"></div>
+          <div class="node glass">
+            <div class="ni">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+            </div>
+            <h4>LLM prompt</h4>
+            <p>Markdown · XML · JSON</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Key features</span>
+          <h2 class="section-title">Token-optimized, <span class="grad-text">git-aware</span></h2>
+        </div>
+        <div class="grid-cards stagger">
+          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12L12 12"/><path d="M20 4L8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/></svg>
+            </div>
+            <h3>AST signature pruning</h3>
+            <p>Extract class and function signatures while stripping implementation bodies — saves 70 to 90 percent of the tokens.</p>
+          </div>          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </div>
+            <h3>Real-time token budgeting</h3>
+            <p>Accurate per-file token counts via <code>tiktoken</code>, so you never hit a model's context limit unexpectedly.</p>
+          </div>          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
+            </div>
+            <h3>Git-diff mode</h3>
+            <p>Pack only modified or staged files with <code>contextcraft pack --git-diff</code> for focused change reviews.</p>
+          </div>          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            </div>
+            <h3>Git-aware filtering</h3>
+            <p>Respects <code>.gitignore</code> and automatically filters binaries and build artifacts from every pack.</p>
+          </div>          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Dual interface</h3>
+            <p>Lightning-fast CLI plus a sleek dark-mode local web dashboard (<code>contextcraft ui</code>) for interactive packing.</p>
+          </div>          <div class="card glass">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+            </div>
+            <h3>SDK &amp; multi-format output</h3>
+            <p>Import <code>contextcraft</code> as a Python library and emit Markdown, XML or JSON prompts from your own agents.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLI + USAGE ============ -->
+    <section>
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Quick start</span>
+          <h2 class="section-title">One command. <span class="grad-text">Perfect context.</span></h2>
+          <p class="lead">
+            Pack an entire repository — or just the git diff — into one clean, token-budgeted prompt for any LLM.
+          </p>
+          <div class="cmd-list">
+            <div class="cmd-item">
+              <code class="sig">contextcraft pack .</code>
+              <p>Pack the codebase into an LLM-ready prompt; <code>--signatures-only</code> strips function bodies via AST.</p>
+            </div>            <div class="cmd-item">
+              <code class="sig">--git-diff</code>
+              <p>Pack only modified or staged files — ideal for focused change reviews and code feedback.</p>
+            </div>            <div class="cmd-item">
+              <code class="sig">stats / ui</code>
+              <p>Per-file token breakdown with <code>contextcraft stats .</code>, or launch the local web dashboard with <code>contextcraft ui .</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="code">
+            <button class="copy-btn" type="button" data-copy="contextcraft pack . --copy
+contextcraft pack . --git-diff -o changes.md
+contextcraft stats .
+contextcraft ui .">copy</button>
+<pre><span class="cm"># pack the whole codebase to the clipboard</span>
+<span class="f">contextcraft</span> <span class="k">pack</span> <span class="s">.</span> --copy
+
+<span class="cm"># only the git diff, written to a file</span>
+<span class="f">contextcraft</span> <span class="k">pack</span> <span class="s">.</span> --git-diff -o changes.md
+
+<span class="cm"># token breakdown before you hit context limits</span>
+<span class="f">contextcraft</span> <span class="k">stats</span> <span class="s">.</span>
+total files 148 | est. tokens 61,204 | budget ok
+
+<span class="cm"># local interactive web dashboard</span>
+<span class="f">contextcraft</span> <span class="k">ui</span> <span class="s">.</span></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section>
+      <div class="wrap">
+        <div class="stats stagger">
+          <div class="stat glass">
+            <div class="num" data-counter="70" data-suffix="%&#8211;90%">0</div>
+            <div class="lbl">tokens saved by AST signature pruning</div>
+          </div>          <div class="stat glass">
+            <div class="num" data-counter="3">0</div>
+            <div class="lbl">output formats — Markdown, XML and JSON</div>
+          </div>          <div class="stat glass">
+            <div class="num" data-counter="3">0</div>
+            <div class="lbl">interfaces — CLI, web dashboard and Python SDK</div>
+          </div>          <div class="stat glass">
+            <div class="num" data-counter="100" data-suffix="%">0</div>
+            <div class="lbl">local &amp; private — nothing leaves the machine</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE NAV ============ -->
+    <section>
+      <div class="wrap page-nav">
+        <a class="pn glass" href="termiagent.html">
+          <span class="dir">&larr; Previous</span>
+          <span class="name">TermiAgent</span>
+        </a>
+        <a class="pn right glass" href="index.html">
+          <span class="dir">Overview &rarr;</span>
+          <span class="name">All repositories</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-bar">
+      <span class="fseg fseg-accent">ContextCraft</span>
+      <span class="fseg">python &middot; ast &middot; tiktoken</span>
+      <a class="fseg" href="https://github.com/badoderso/contextcraft" target="_blank" rel="noopener">github/contextcraft</a>
+      <a class="fseg" href="index.html">all repositories</a>
+      <span class="fseg fseg-right">no tracking &middot; no cookies</span>
+    </div>
+  </footer>
+
+  <button class="top-btn" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

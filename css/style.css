@@ -47,6 +47,8 @@
 
 body[data-accent="cc"] { --a1: #8ec07c; --a2: #83a598; }
 body[data-accent="ta"] { --a1: #d3869d; --a2: #fabd2f; }
+body[data-accent="tm"] { --a1: #fabd2f; --a2: #fe8019; }
+body[data-accent="cx"] { --a1: #83a598; --a2: #8ec07c; }
 
 html { scroll-behavior: smooth; }
 
@@ -734,6 +736,8 @@ canvas.net {
 }
 .cc-theme { background: linear-gradient(135deg, #8ec07c, #b8bb26); box-shadow: 0 0 40px -12px rgba(142, 192, 124, 0.5); }
 .ta-theme { background: linear-gradient(135deg, #d3869d, #b16286); box-shadow: 0 0 40px -12px rgba(211, 134, 157, 0.5); }
+.tm-theme { background: linear-gradient(135deg, #fabd2f, #fe8019); box-shadow: 0 0 40px -12px rgba(250, 189, 47, 0.5); }
+.cx-theme { background: linear-gradient(135deg, #83a598, #8ec07c); box-shadow: 0 0 40px -12px rgba(131, 165, 152, 0.5); }
 .proj-card:hover .icon-big { transform: rotate(-6deg) scale(1.06); }
 
 .proj-card h3 {
