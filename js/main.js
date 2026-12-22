@@ -546,6 +546,7 @@
     var hero = $(".hero");
     if (visual && hero) {
       hero.addEventListener("mousemove", function (ev) {
+        if (document.body.classList.contains("term-max")) return;
         var r = hero.getBoundingClientRect();
         var x = (ev.clientX - r.left) / r.width - 0.5;
         var y = (ev.clientY - r.top) / r.height - 0.5;
@@ -557,6 +558,50 @@
       });
     }
   }
+
+  /* ================= 12b. Terminal window controls ================= */
+  (function termControls() {
+    $$(".term").forEach(function (term) {
+      var actions = $(".term-actions", term);
+      if (!actions) return;
+      var minBtn = $(".wa-min", actions);
+      var maxBtn = $(".wa-max", actions);
+      var closeBtn = $(".wa-close", actions);
+      if (!minBtn || !maxBtn || !closeBtn) return;
+
+      var restore = document.createElement("button");
+      restore.type = "button";
+      restore.className = "term-restore";
+      restore.textContent = "\u276F restore terminal";
+
+      function onMaxKey(e) {
+        if (e.key === "Escape") setMax(false);
+      }
+      function setMax(on) {
+        term.classList.toggle("max", on);
+        document.body.classList.toggle("term-max", on);
+        document.removeEventListener("keydown", onMaxKey);
+        if (on) document.addEventListener("keydown", onMaxKey);
+      }
+
+      minBtn.addEventListener("click", function () {
+        var collapsed = term.classList.toggle("min");
+        minBtn.setAttribute("aria-expanded", collapsed ? "true" : "false");
+      });
+      maxBtn.addEventListener("click", function () {
+        setMax(!term.classList.contains("max"));
+      });
+      closeBtn.addEventListener("click", function () {
+        setMax(false);
+        term.classList.add("closed");
+        if (!restore.parentNode) term.parentNode.insertBefore(restore, term.nextSibling);
+      });
+      restore.addEventListener("click", function () {
+        term.classList.remove("closed");
+        if (restore.parentNode) restore.parentNode.removeChild(restore);
+      });
+    });
+  })();
 
   /* ================= 13. Live GitHub public repositories sync ================= */
   (function syncPublicRepos() {
