@@ -426,30 +426,6 @@
         { t: "classes: [a-z] [A-Z] [0-9] [symbols]", cls: "ok" },
         { t: "copied secure password to clipboard", cls: "ok" }
       ] }
-    ],
-    termiagent: [
-      { c: "termiagent --model gemini/latest" },
-      { o: [{ t: "TermiAgent session started (httpx + rich)", cls: "hl" }] },
-      { c: "> fix the failing tests in tests/" },
-      { o: [
-        { t: "view_file: tests/test_auth.py (lines 1-40)", cls: "dim" },
-        { t: "edit_file: 2 hunks applied to auth.py", cls: "dim" },
-        { t: "run_shell_command: pytest -q", cls: "dim" },
-        { t: "9 passed in 1.42s", cls: "ok" }
-      ] },
-      { c: "/model ollama/qwen2.5-coder" },
-      { o: [{ t: "switched provider: 100% offline via Ollama", cls: "ok" }] }
-    ],
-    ccraft: [
-      { c: "contextcraft pack . --signatures-only" },
-      { o: [
-        { t: "scanning 148 files ... AST pruning active", cls: "dim" },
-        { t: "wrote context.md (12,480 est. tokens)", cls: "ok" }
-      ] },
-      { c: "contextcraft pack . --git-diff -o changes.md" },
-      { o: [{ t: "3 modified files packed, .gitignore respected", cls: "ok" }] },
-      { c: "contextcraft stats ." },
-      { o: [{ t: "total files 148 | est. tokens 61,204 | budget ok", cls: "hl" }] }
     ]
   };
 

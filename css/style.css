@@ -47,8 +47,6 @@
 
 body[data-accent="cc"] { --a1: #8ec07c; --a2: #83a598; }
 body[data-accent="ta"] { --a1: #d3869d; --a2: #fabd2f; }
-body[data-accent="tm"] { --a1: #fabd2f; --a2: #fe8019; }
-body[data-accent="cx"] { --a1: #83a598; --a2: #8ec07c; }
 
 html { scroll-behavior: smooth; }
 
