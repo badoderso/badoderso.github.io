@@ -416,6 +416,17 @@
       { c: "npplx --to-pdf notes.txt letter.pdf --plain" },
       { o: [{ t: "wrote letter.pdf (plain text mode)", cls: "ok" }] }
     ],
+    waywake: [
+      { c: "git clone https://github.com/badoderso/WayWake.git" },
+      { o: [{ t: "cloned WayWake (FOSS GPS alarm clock)", cls: "dim" }] },
+      { c: "./gradlew assembleRelease" },
+      { o: [{ t: "WayWake v4.2.0 built successfully (AGPLv3)", cls: "ok" }] },
+      { c: "adb install -r app-release.apk" },
+      { o: [
+        { t: "WayWake installed on device", cls: "hl" },
+        { t: "ski mode ready: barometer + GPS", cls: "ok" }
+      ] }
+    ],
     pw: [
       { c: "uv run main.py" },
       { o: [{ t: "Passwortcheck GUI started (Tkinter)", cls: "hl" }] },
