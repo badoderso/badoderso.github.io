@@ -394,6 +394,7 @@
       { o: [
         { t: "badoderso/NppLX                C++     public", cls: "ok" },
         { t: "badoderso/Passwortcheck        Python  public", cls: "ok" },
+        { t: "badoderso/WayWake               Kotlin public", cls: "ok" },
         { t: "badoderso/badoderso.github.io  HTML    public", cls: "hl" }
       ] },
       { c: "npplx --to-pdf notes.md notes.pdf" },
